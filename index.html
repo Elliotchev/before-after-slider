@@ -104,19 +104,20 @@
 <div class="wrap">
   <div class="stage" id="stage" tabindex="0" role="slider" aria-label="Comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
     <div class="sizer"></div>
-    <div class="layer layer-b" id="layerB"><img id="imgB" alt=""></div>
-    <div class="layer layer-a"><img id="imgA" alt=""></div>
+    <!-- After sits left of the line, Before right of it: moving the cursor right reveals more After -->
+    <div class="layer layer-b" id="layerB"><img id="imgA" alt=""></div>
+    <div class="layer layer-a"><img id="imgB" alt=""></div>
     <div class="divider"><div class="handle" aria-hidden="true">
       <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3 9l4 4M11 5l4 4-4 4"/></svg>
     </div></div>
-    <div class="label left" id="labelA" spellcheck="false"></div>
-    <div class="label right" id="labelB" spellcheck="false"></div>
-    <div class="drop-hint"><div data-k="a">Drop as left image</div><div data-k="b">Drop as right image</div></div>
+    <div class="label left" id="labelB" spellcheck="false"></div>
+    <div class="label right" id="labelA" spellcheck="false"></div>
+    <div class="drop-hint"><div data-k="b">Drop as after image</div><div data-k="a">Drop as before image</div></div>
   </div>
 
   <div class="editor" id="editor" hidden>
     <div class="slot">
-      <h2>Left image</h2>
+      <h2>Before image</h2>
       <div class="row">
         <input type="text" id="urlA" placeholder="Paste image URL">
         <button class="btn" data-upload="a">Upload</button>
@@ -124,7 +125,7 @@
       <div class="src" id="srcA"></div>
     </div>
     <div class="slot">
-      <h2>Right image</h2>
+      <h2>After image</h2>
       <div class="row">
         <input type="text" id="urlB" placeholder="Paste image URL">
         <button class="btn" data-upload="b">Upload</button>
@@ -198,7 +199,7 @@
   function render() {
     imgA.src = state.a || sample(false);
     imgB.src = state.b || sample(true);
-    imgA.alt = state.la || 'Left image'; imgB.alt = state.lb || 'Right image';
+    imgA.alt = state.la || 'Before image'; imgB.alt = state.lb || 'After image';
     if (document.activeElement !== labelA) labelA.textContent = state.la;
     if (document.activeElement !== labelB) labelB.textContent = state.lb;
     if (!viewMode) {
@@ -286,7 +287,7 @@
 
   // Drag and drop onto either half
   let depth = 0;
-  const half = e => (fromEvent(e) < 50 ? 'a' : 'b');
+  const half = e => (fromEvent(e) < 50 ? 'b' : 'a');
   stage.addEventListener('dragenter', e => { e.preventDefault(); depth++; stage.classList.add('dropping'); });
   stage.addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; stage.classList.remove('dropping'); } });
   stage.addEventListener('dragover', e => {
@@ -301,7 +302,7 @@
   document.addEventListener('paste', e => {
     if (e.target.closest && e.target.closest('input, .label')) return;
     const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
-    if (item) readFile(item.getAsFile(), pos >= 50 ? 'a' : 'b');
+    if (item) readFile(item.getAsFile(), pos >= 50 ? 'b' : 'a');
   });
 
   $('copy').onclick = async () => {

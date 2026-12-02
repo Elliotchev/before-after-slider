@@ -1,6 +1,6 @@
 # Before / After Slider
 
-A small image comparison slider for embedding in Notion case studies. A line follows the cursor and reveals the left or right image.
+A small image comparison slider for embedding in Notion case studies. A line follows the cursor: move right to reveal the after image, left to reveal the before image.
 
 ## Make an embed
 
@@ -13,10 +13,10 @@ A small image comparison slider for embedding in Notion case studies. A line fol
 
    | Param | What it sets |
    |-------|--------------|
-   | `a`   | Left image (path in this repo or any public image URL) |
-   | `b`   | Right image |
-   | `la`  | Left label (default "Before"; leave empty to hide) |
-   | `lb`  | Right label (default "After") |
+   | `a`   | Before image (path in this repo or any public image URL) |
+   | `b`   | After image |
+   | `la`  | Before label (default "Before"; leave empty to hide) |
+   | `lb`  | After label (default "After") |
 | `bg`  | Background around the screens (default white), e.g. `bg=f7f6f3` or `bg=transparent` |
 
 3. In Notion, type `/embed` and paste the link.
