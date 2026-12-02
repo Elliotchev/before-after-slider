@@ -72,7 +72,7 @@
   body.editing .label { cursor: text; pointer-events: auto; }
   body.editing .label:empty { display: block; min-width: 40px; }
   .label:focus { box-shadow: 0 0 0 2px rgba(80,120,255,.6); text-overflow: clip; }
-  .stage[data-side="a"] .label.right, .stage[data-side="b"] .label.left { opacity: .55; }
+  .stage[data-side="a"] .label.left, .stage[data-side="b"] .label.right { opacity: .55; }
 
   .drop-hint { position: absolute; inset: 0; z-index: 4; display: none; grid-template-columns: 1fr 1fr; pointer-events: none; }
   .drop-hint div { display: grid; place-items: center; color: #fff; font-weight: 500; background: rgba(20,20,20,.35); border: 2px dashed rgba(255,255,255,.8); margin: 8px; border-radius: 10px; }
@@ -104,20 +104,20 @@
 <div class="wrap">
   <div class="stage" id="stage" tabindex="0" role="slider" aria-label="Comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
     <div class="sizer"></div>
-    <!-- After sits left of the line, Before right of it: moving the cursor right reveals more After -->
+    <!-- After fills in from the left as the cursor moves right; cursor fully right = only After -->
     <div class="layer layer-b" id="layerB"><img id="imgA" alt=""></div>
     <div class="layer layer-a"><img id="imgB" alt=""></div>
     <div class="divider"><div class="handle" aria-hidden="true">
       <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 3 9l4 4M11 5l4 4-4 4"/></svg>
     </div></div>
-    <div class="label left" id="labelB" spellcheck="false"></div>
-    <div class="label right" id="labelA" spellcheck="false"></div>
+    <div class="label left" id="labelA" spellcheck="false"></div>
+    <div class="label right" id="labelB" spellcheck="false"></div>
     <div class="drop-hint"><div data-k="b">Drop as after image</div><div data-k="a">Drop as before image</div></div>
   </div>
 
   <div class="editor" id="editor" hidden>
     <div class="slot">
-      <h2>Before image</h2>
+      <h2>Left image</h2>
       <div class="row">
         <input type="text" id="urlA" placeholder="Paste image URL">
         <button class="btn" data-upload="a">Upload</button>
@@ -125,7 +125,7 @@
       <div class="src" id="srcA"></div>
     </div>
     <div class="slot">
-      <h2>After image</h2>
+      <h2>Right image</h2>
       <div class="row">
         <input type="text" id="urlB" placeholder="Paste image URL">
         <button class="btn" data-upload="b">Upload</button>
@@ -199,7 +199,7 @@
   function render() {
     imgA.src = state.a || sample(false);
     imgB.src = state.b || sample(true);
-    imgA.alt = state.la || 'Before image'; imgB.alt = state.lb || 'After image';
+    imgA.alt = state.la || 'Left image'; imgB.alt = state.lb || 'Right image';
     if (document.activeElement !== labelA) labelA.textContent = state.la;
     if (document.activeElement !== labelB) labelB.textContent = state.lb;
     if (!viewMode) {
